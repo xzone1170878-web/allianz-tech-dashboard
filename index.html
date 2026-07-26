@@ -1,0 +1,61 @@
+
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>安聯台灣科技基金｜持股行情儀表板</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <p class="eyebrow">PORTFOLIO MONITOR</p>
+        <h1>安聯台灣科技基金</h1>
+        <p id="subtitle">最新揭露持股 × 盤中行情</p>
+      </div>
+      <div class="status">
+        <span id="dot"></span>
+        <span id="statusText">正在連線</span>
+      </div>
+    </header>
+
+    <section class="notice">
+      本頁以最新公開持股揭露資料估算，不代表基金經理人當日實際庫存，也不等同基金官方盤中淨值。
+    </section>
+
+    <section class="cards">
+      <article><span>揭露日期</span><strong id="asOf">—</strong></article>
+      <article><span>持股檔數</span><strong id="count">—</strong></article>
+      <article><span>已揭露權重</span><strong id="weightSum">—</strong></article>
+      <article><span>估算組合漲跌</span><strong id="portfolioMove">—</strong></article>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" placeholder="搜尋股票名稱或代號">
+      <select id="sort">
+        <option value="weight">依持股比重</option>
+        <option value="changeDesc">依漲幅由高至低</option>
+        <option value="changeAsc">依跌幅由低至高</option>
+        <option value="contribution">依組合貢獻</option>
+      </select>
+      <button id="refresh">立即更新</button>
+    </section>
+
+    <section class="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>股票</th><th>市場</th><th>持股比重</th><th>成交價</th>
+            <th>漲跌</th><th>漲跌幅</th><th>組合貢獻</th><th>更新時間</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+    <footer>預設每 10 秒更新一次。正式公開或商業使用前，請改接具授權的即時行情 API。</footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
