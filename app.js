@@ -9,7 +9,11 @@ const signClass = n => n > 0 ? "up" : n < 0 ? "down" : "flat";
 const signed = (n, suffix="") => n == null ? "—" : `${n > 0 ? "+" : ""}${fmt(n)}${suffix}`;
 
 async function loadHoldings() {
-  const data = await fetch("/api/holdings").then(r => r.json());
+  const response = await fetch("/api/holdings", { cache: "no-store" });
+  const data = await response.json();
+  if (!response.ok || !Array.isArray(data.holdings)) {
+    throw new Error(data.detail || data.error || "持股資料格式錯誤");
+  }
   holdings = data.holdings;
   $("#asOf").textContent = data.asOf;
   $("#count").textContent = `${holdings.length} 檔`;
@@ -86,7 +90,16 @@ $("#refresh").addEventListener("click", refreshQuotes);
 $("#search").addEventListener("input", render);
 $("#sort").addEventListener("change", render);
 
-await loadHoldings();
-render();
-await refreshQuotes();
-setInterval(refreshQuotes, 10000);
+try {
+  await loadHoldings();
+  render();
+  await refreshQuotes();
+  setInterval(refreshQuotes, 10000);
+} catch (error) {
+  console.error(error);
+  $("#dot").className = "bad";
+  $("#statusText").textContent = "持股資料載入失敗";
+  $("#rows").innerHTML = `<tr><td colspan="8" style="text-align:center;padding:28px;color:#ff9b9b">
+    載入失敗：${error.message}
+  </td></tr>`;
+}

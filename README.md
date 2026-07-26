@@ -1,17 +1,22 @@
-# Vercel 手機版部署包
+# 修正版 Vercel 部署包
 
-本版本已改成 Vercel Functions 架構，不需要自行長時間執行 npm start。
+修正內容：
+- 不再由 Vercel Function 讀取 `data/holdings.json`
+- 持股資料直接內建在 `/api/holdings`
+- 加入前端錯誤顯示，避免失敗時只看到空白
+- 加入快取版本號，避免手機繼續使用舊版 JavaScript
 
-## Android 部署建議
-1. 將本資料夾內容上傳到 GitHub repository。
-2. 登入 Vercel，選擇 Add New → Project。
-3. 匯入該 GitHub repository。
-4. Framework Preset 選 Other；其他欄位保持預設。
-5. 按 Deploy。
-6. 完成後會取得 `https://專案名稱.vercel.app` 網址。
+## 更新部署
+最簡單方式：
+1. 將這個壓縮檔解壓縮。
+2. 在原 GitHub repository 中刪除舊檔，再上傳本版本全部檔案。
+3. GitHub 完成 Commit。
+4. Vercel 通常會自動重新部署。
+5. 等待 Deployment 顯示 Ready。
+6. Android Chrome 重新整理網站；若仍是舊畫面，清除該網站的快取或用無痕模式開啟。
 
-## 使用
-用 Android Chrome 開啟網址，右上角選單選「加到主畫面」或「安裝應用程式」。
-
-## 限制
-公開基金持股不是盤中實際庫存；盤中行情端點適合個人原型測試。正式公開使用應換成有授權的券商行情 API。
+可直接測試：
+- `https://你的網址.vercel.app/api/holdings`
+應看到 JSON 持股資料。
+- `https://你的網址.vercel.app/api/quotes?symbols=tse_2330.tw`
+若這個網址報錯，代表公開行情端點遭阻擋，但持股名單仍應正常顯示。
